@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acting Reel — 최윤재 · 박성현 · 이서영</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  절제된 갤러리 — 배우 소속사 홈페이지처럼 흰 여백, 얇은 선, 사진이 주인공
+   IDEA   배우 프로필 북: 배우 한 명당 한 장, 그 장에 연기 영상이 걸린다
+   PICTURE 영상 썸네일. 모서리 없이, 채도를 살짝 눌렀다가 올리면 제 색 + 재생 표시
+   COLOUR 흰 바탕, 차콜 #2f2e2e, 사진 배경 같은 그레이지 #a39382. 밤엔 #111110 위 같은 그레이지
+   TYPE   Poppins(영문 라벨) + Noto Sans KR. LAYOUT 가운데 헤더, 1px 선, 배우별 큰 이름 + 영상 2칸 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#111110);--ink:light-dark(#2f2e2e,#ecebe8);--sub:light-dark(#8a8784,#8f8b86);
+  --rule:light-dark(#1b1b1b,#ecebe8);--line:light-dark(#e6e3df,#2a2927);--tile:light-dark(#f3f1ee,#1c1b1a);--accent:#a39382}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.en{font-family:"Poppins","Noto Sans KR",sans-serif}
+
+.top{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(4vw,16px);border-bottom:1px solid var(--rule)}
+.mark{font:600 18px/1 "Poppins",sans-serif;letter-spacing:.14em}
+.mark small{display:block;font:400 10px/1 "Poppins",sans-serif;letter-spacing:.22em;color:var(--sub);margin-top:6px}
+nav{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:none;color:var(--sub);font:400 13px "Poppins","Noto Sans KR",sans-serif;letter-spacing:.1em;padding:12px 0;min-height:44px;border-bottom:1px solid transparent;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+.hero{max-width:1320px;margin:0 auto;padding:clamp(48px,8vw,104px) max(4vw,16px) clamp(32px,5vw,64px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero h1{margin:0;font:300 clamp(40px,7vw,84px)/1 "Poppins",sans-serif;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--sub);font:400 12px/1.9 "Poppins","Noto Sans KR",sans-serif;letter-spacing:.14em;text-align:right}
+
+main{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 96px}
+.actor{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
+.actor[hidden]{display:none}
+.who .no{font:400 12px "Poppins",sans-serif;letter-spacing:.16em;color:var(--accent)}
+.who h2{margin:14px 0 6px;font-size:clamp(34px,4vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.02em}
+.who .ro{font:400 13px "Poppins",sans-serif;letter-spacing:.2em;color:var(--sub)}
+.who .cnt{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:13px;display:flex;justify-content:space-between}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.film{display:block;text-decoration:none}
+.th{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--tile)}
+.th img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+.film:hover .th img{transform:scale(1.035);filter:none}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:1px solid rgba(255,255,255,.85);border-radius:50%;display:grid;place-items:center;background:rgba(20,19,18,.18);backdrop-filter:blur(2px);opacity:0;transform:scale(.9);transition:opacity .3s,transform .3s}
+.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.film:hover .play,.film:focus-visible .play{opacity:1;transform:none}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(17,17,16,.78);color:#fff;font:500 11px "Poppins",sans-serif;letter-spacing:.06em;padding:3px 7px}
+.new{position:absolute;left:10px;top:10px;background:#fff;color:#2f2e2e;font:500 10px "Poppins",sans-serif;letter-spacing:.16em;padding:4px 8px}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px}
+.cap b{font-weight:500;font-size:16px}
+.cap span{color:var(--sub);font:400 12px "Poppins",sans-serif;letter-spacing:.1em;white-space:nowrap}
+.cap i{font-style:normal;color:var(--accent);font:400 11px "Poppins",sans-serif;letter-spacing:.14em;display:block;margin-top:4px}
+
+
+/* 보기 화면 (유튜브식) */
+.watch{max-width:1600px;margin:0 auto;padding:28px max(3vw,16px) 80px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px}
+.watch[hidden],.home[hidden]{display:none}
+.player{position:relative;aspect-ratio:16/9;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wmeta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:24px 0 20px;border-bottom:1px solid var(--line)}
+.wmeta .no{font:400 12px "Poppins",sans-serif;letter-spacing:.16em;color:var(--accent)}
+.wmeta h2{margin:8px 0 2px;font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.wmeta .ro{font:400 12px "Poppins",sans-serif;letter-spacing:.2em;color:var(--sub)}
+.wmeta .info{text-align:right;color:var(--sub);font-size:13px;line-height:1.8}
+.wmeta .info b{display:block;color:var(--ink);font-weight:500;font-size:16px}
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:1px solid var(--line);background:none;height:40px;padding:0 16px;font:400 12px "Poppins","Noto Sans KR",sans-serif;letter-spacing:.12em;cursor:pointer;color:var(--ink)}
+.back:hover{border-color:var(--ink)}
+.side h5{margin:0 0 16px;font:400 12px "Poppins",sans-serif;letter-spacing:.18em;color:var(--sub)}
+.side .grp{font:500 13px "Noto Sans KR",sans-serif;margin:22px 0 10px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+.side .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.side .grp span{font:400 11px "Poppins",sans-serif;letter-spacing:.14em;color:var(--sub)}
+.item{display:flex;gap:14px;margin-bottom:12px;text-decoration:none;padding:4px;margin-left:-4px;transition:background .2s}
+.item:hover{background:var(--tile)}
+.item.now{background:var(--tile)}
+.item .th{width:168px;flex:none}
+.item .t{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.item .t b{font-weight:500;font-size:14px}
+.item .t i{font-style:normal;color:var(--sub);font:400 11px "Poppins",sans-serif;letter-spacing:.1em}
+.item .now-l{color:var(--accent);font:500 10px "Poppins",sans-serif;letter-spacing:.16em}
+.who{cursor:pointer}
+.who:hover h2{color:var(--accent)}
+.who .go{margin-top:18px;font:400 12px "Poppins",sans-serif;letter-spacing:.14em;color:var(--sub)}
+.who:hover .go{color:var(--ink)}
+@media (max-width:1000px){.watch{grid-template-columns:1fr;gap:28px}}
+@media (max-width:600px){.watch{padding:0 0 64px}.wmeta,.side{padding-left:16px;padding-right:16px}.wmeta .info{text-align:left}.item .th{width:150px}}
+
+footer{border-top:1px solid var(--line);padding:28px max(4vw,16px);color:var(--sub);font:400 11px "Poppins",sans-serif;letter-spacing:.14em;text-align:center}
+
+@media (max-width:900px){.actor{grid-template-columns:1fr}.who .cnt{max-width:320px}}
+@media (max-width:600px){
+  .top{flex-direction:column;align-items:flex-start;gap:4px;padding:16px}
+  nav{width:100%;gap:22px}
+  .hero{flex-direction:column;align-items:flex-start}.hero p{text-align:left}
+  .films{grid-template-columns:1fr;gap:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#" style="text-decoration:none">LEAD ACTORS<small>ACTING REEL · 2026</small></a>
+  <nav id="tabs" aria-label="배우">
+    <button data-a="all" class="on">ALL</button>
+    <button data-a="choi">최윤재</button>
+    <button data-a="park">박성현</button>
+    <button data-a="lee">이서영</button>
+  </nav>
+</header>
+
+<div class="home" id="home">
+<section class="hero">
+  <h1>Acting Reel</h1>
+  <p>3 ACTORS · 6 FILMS<br>최윤재 · 박성현 · 이서영</p>
+</section>
+
+<main id="list"></main>
+</div>
+<div class="watch" id="watch" hidden></div>
+
+<footer>LEAD ACTORS LAB · ACTING REEL 2026</footer>
+
+<script>
+{
+const ACTORS = [
+  { key:'choi', name:'최윤재', ro:'CHOI YUN JAE', films:[
+    { id:'DBOTZvcdXHg', title:'12월 연기 영상', date:'2026. 12. 1.', dur:'2:18', fresh:true },
+    { id:'1PtDF6UaqbI', title:'8월 연기 영상', date:'2026. 8. 7.', dur:'2:07' } ] },
+  { key:'park', name:'박성현', ro:'PARK SEONG HYEON', films:[
+    { id:'V1klzCKFkZw', title:'12월 연기 영상', date:'2026. 12. 1.', dur:'2:14', fresh:true },
+    { id:'55V_tPUNOB8', title:'8월 연기 영상', date:'2026. 8. 7.', dur:'4:51' } ] },
+  { key:'lee', name:'이서영', ro:'LEE SEO YOUNG', films:[
+    { id:'WeW1ujjQ3Yw', title:'12월 연기 영상', date:'2026. 12. 1.', dur:'1:14', fresh:true },
+    { id:'0P3Z6AlZArQ', title:'8월 연기 영상', date:'2026. 8. 7.', dur:'3:35' } ] }
+];
+const sec = s => { const [m, x] = s.split(':').map(Number); return m * 60 + x; };
+const total = fs => { const t = fs.reduce((a, f) => a + sec(f.dur), 0); return Math.floor(t / 60) + '분 ' + String(t % 60).padStart(2, '0') + '초'; };
+
+document.getElementById('list').innerHTML = ACTORS.map((a, i) => `
+  <section class="actor" data-a="${a.key}">
+    <div class="who" data-go="${a.films[0].id}" tabindex="0" role="link" aria-label="${a.name} 영상 보기">
+      <div class="no">ACTOR 0${i + 1}</div>
+      <h2>${a.name}</h2>
+      <div class="ro">${a.ro}</div>
+      <div class="cnt"><span>영상 ${a.films.length}편</span><span>${total(a.films)}</span></div>
+      <div class="go">WATCH →</div>
+    </div>
+    <div class="films">${a.films.map(f => `
+      <a class="film" href="#${f.id}" aria-label="${a.name} ${f.title} 재생">
+        <div class="th"><img src="https://i.ytimg.com/vi/${f.id}/maxresdefault.jpg" alt="" loading="lazy">${f.fresh ? '<span class="new">NEW</span>' : ''}<span class="play"></span><span class="dur">${f.dur}</span></div>
+        <div class="cap"><div><b>${f.title}</b><i>${f.date}</i></div><span>PLAY</span></div>
+      </a>`).join('')}
+    </div>
+  </section>`).join('');
+
+const tabs = document.getElementById('tabs');
+const ALL = ACTORS.flatMap((a, ai) => a.films.map(f => ({ ...f, a, ai })));
+const homeEl = document.getElementById('home'), watchEl = document.getElementById('watch');
+let filter = 'all';
+const show = k => {
+  filter = k;
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.a === k));
+  document.querySelectorAll('.actor').forEach(s => s.hidden = k !== 'all' && s.dataset.a !== k);
+};
+const itemHTML = (f, cur) => `<a class="item${f.id === cur ? ' now' : ''}" href="#${f.id}">
+  <div class="th"><img src="https://i.ytimg.com/vi/${f.id}/mqdefault.jpg" alt="" loading="lazy"><span class="dur">${f.dur}</span></div>
+  <div class="t">${f.id === cur ? '<span class="now-l">NOW PLAYING</span>' : ''}<b>${f.title}</b><i>${f.date}</i></div></a>`;
+function watch(id){
+  const v = ALL.find(x => x.id === id); if (!v) return home();
+  const order = [v.a, ...ACTORS.filter(a => a !== v.a)];
+  watchEl.innerHTML = `<div>
+    <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${v.a.name} ${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="wmeta"><div><div class="no">ACTOR 0${v.ai + 1}</div><h2>${v.a.name}</h2><div class="ro">${v.a.ro}</div></div>
+      <div class="info"><b>${v.title}</b>${v.date} · ${v.dur}</div></div>
+    <button class="back" id="back">← ALL ACTORS</button>
+  </div>
+  <aside class="side"><h5>ACTORS</h5>${order.map(a => `<div class="grp">${a.name}<span>${a.ro}</span></div>${a.films.map(f => itemHTML({ ...f, a }, v.id)).join('')}`).join('')}</aside>`;
+  document.getElementById('back').onclick = () => { location.hash = ''; };
+  homeEl.hidden = true; watchEl.hidden = false;
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.a === v.a.key));
+  document.title = v.a.name + ' — Acting Reel';
+  scrollTo(0, 0);
+}
+function home(){
+  watchEl.innerHTML = ''; watchEl.hidden = true; homeEl.hidden = false; show(filter);
+  document.title = 'Acting Reel — 최윤재 · 박성현 · 이서영';
+}
+const route = () => { const h = location.hash.slice(1); if (/^[\w-]{11}$/.test(h)) watch(h); else { if (['choi','park','lee'].includes(h)) filter = h; home(); } };
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (!watchEl.hidden){ const a = ACTORS.find(x => x.key === b.dataset.a); if (a){ location.hash = a.films[0].id; return; } filter = 'all'; location.hash = ''; return; }
+  show(b.dataset.a); });
+document.getElementById('list').addEventListener('click', e => { const w = e.target.closest('[data-go]'); if (w) location.hash = w.dataset.go; });
+document.getElementById('list').addEventListener('keydown', e => { const w = e.target.closest('[data-go]'); if (w && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); location.hash = w.dataset.go; } });
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
